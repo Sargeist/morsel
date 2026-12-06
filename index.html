@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+<meta name="description" content="Morsel — a calm, glassy calorie and carb tracker. Snap a plate, get an AI estimate, track steps.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Morsel">
+<meta name="format-detection" content="telephone=no">
+<meta name="theme-color" content="#190019">
+<title>Morsel — calorie tracker</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Doto:wght@700;900&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head><body>
+<div class="sky"></div><canvas id="snow" aria-hidden="true"></canvas>
+
+<div class="top" id="top">
+ <div class="ny"><i><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1.5l2.2 7.3 7.3 2.2-7.3 2.2L12 20.5l-2.2-7.3L2.5 11l7.3-2.2z"/></svg></i><span>Morsel</span></div>
+ <button class="av" id="avB" aria-label="Settings"></button>
+</div>
+
+<main class="app">
+ <!-- TODAY -->
+ <section id="v-today">
+  <div class="lt"><div class="d" id="dateL"></div><h1><span id="hiL">Good evening,</span><br><em id="nameL">there</em></h1></div>
+  <div class="cols">
+   <div class="l stack">
+    <div class="card hero" id="hero"><div class="gl"></div>
+     <div class="hd"><span class="lab">Calories</span><div class="seg" role="group" aria-label="Day type"><button data-off="0" aria-pressed="true">Active</button><button data-off="1" aria-pressed="false">Rest</button></div></div>
+     <div class="dial"><svg viewBox="0 0 240 240" id="ring" aria-hidden="true"></svg>
+      <div class="c"><div class="dot n" id="eaten">0</div><div class="of" id="ofL"></div><span class="pill" id="leftL">the day is ahead</span></div></div>
+    </div>
+    <div class="tiles">
+     <div class="card tile fill"><span class="lab">Carbs</span><span class="v n" id="cV">0<small>g</small></span><span class="s" id="cSub">today</span></div>
+     <div class="card tile"><span class="lab">Protein</span><span class="v n" id="pV">0<small>g</small></span><div class="bar"><i id="pB" style="width:0"></i></div></div>
+     <div class="card tile"><span class="lab">Fat</span><span class="v n" id="fV">0<small>g</small></span><span class="s">today</span></div>
+    </div>
+    <div class="card stp">
+     <button class="stm" id="stBtn"><span class="si"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3c1.7 0 2.5 1.8 2.5 4.2S9.6 12 8 12 5.5 9.6 5.5 7.2 6.3 3 8 3zM6 14.5h4V17a2 2 0 0 1-4 0zM16 7c1.7 0 2.5 1.8 2.5 4.2S17.6 16 16 16s-2.5-2.4-2.5-4.8S14.3 7 16 7zM14 18.5h4V21a2 2 0 0 1-4 0z"/></svg></span>
+      <span class="sx"><span class="lab">Steps</span><b class="n" id="stV">—</b><span class="s" id="stS"></span></span><span class="ed">Edit</span></button>
+     <div class="bar"><i id="stB" style="width:0"></i></div>
+     <button class="lnk" id="hkBtn"><span>Sync steps from iPhone</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m9 6 6 6-6 6"/></svg></button>
+    </div>
+    <div class="card wk"><div class="hd"><b>This week</b><span class="lab" id="wkL"></span></div><div class="days" id="days"></div></div>
+   </div>
+   <div class="r stack">
+    <div class="ai"><span class="orb"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.4"/></svg></span>
+     <b>Snap your plate</b><p>AI estimates calories, carbs, protein and fat in a few seconds</p>
+     <div class="row"><label class="pb" for="camIn">Take a photo</label>
+      <label class="gb" for="galIn" aria-label="Choose from library"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="m3 16 5-5 5 5 3-3 5 5"/></svg></label>
+      <button class="gb" id="aiText" aria-label="Describe in words"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg></button></div>
+    </div>
+    <div><h2 style="margin-top:10px">Quick add <small>one tap</small></h2><div class="chips" id="chips"></div></div>
+    <div><h2 style="margin-top:6px">Today <small id="cntL"></small></h2><div class="feed" id="feed"></div>
+    <p class="note">Photo estimates are approximate. If you dose insulin, check carbs against a scale and the label.</p></div>
+   </div>
+  </div>
+ </section>
+
+ <!-- HISTORY -->
+ <section id="v-hist" hidden>
+  <div class="lt"><div class="d" id="hSub">All days</div><h1>History</h1></div>
+  <div class="cols">
+   <div class="l stack">
+    <div class="sum">
+     <div class="card tile fill"><span class="lab">Average</span><span class="v n" id="aK">—</span><span class="s">kcal per day</span></div>
+     <div class="card tile"><span class="lab">Carbs</span><span class="v n" id="aC">—</span><span class="s">g per day</span></div>
+     <div class="card tile"><span class="lab">Protein</span><span class="v n" id="aP">—</span><span class="s">g per day</span></div>
+     <div class="card tile"><span class="lab">On target</span><span class="v n" id="aG">—</span><span class="s">days within goal</span></div>
+    </div>
+    <div class="card caps"><div class="hd"><b style="font-size:15px">By day</b><span class="lab">% of goal</span></div><div class="cs" id="caps"></div></div>
+   </div>
+   <div class="r"><h2>All days <small id="dCnt"></small></h2><div class="dl" id="dlist"></div></div>
+  </div>
+ </section>
+
+ <!-- QUICK -->
+ <section id="v-fav" hidden>
+  <div class="lt"><div class="d">Tap to add to today</div><h1>Quick add</h1></div>
+  <h2 style="margin-top:0">Items <button id="favEd">Edit</button></h2>
+  <div class="qg" id="qg"></div>
+  <p class="note">To add your own, open any entry in Today and tap “Save to quick”.</p>
+ </section>
+
+ <!-- SETTINGS -->
+ <section id="v-set" hidden>
+  <div class="lt"><div class="d">Goals, profile and data</div><h1>Settings</h1></div>
+  <div class="cols"><div class="l stack">
+   <div class="card set">
+    <div class="fld"><label for="sN">Name<span>shown in the greeting</span></label><input type="text" id="sN" style="width:140px;text-align:right" autocomplete="given-name"></div>
+    <div class="fld"><label>Sex<span>for the burn estimate</span></label><div class="seg" id="sSex" role="group" aria-label="Sex"><button data-sex="f">Female</button><button data-sex="m">Male</button></div></div>
+    <div class="fld"><label for="sAge">Age<span>years</span></label><input type="number" inputmode="numeric" id="sAge"></div>
+    <div class="fld"><label for="sH">Height<span>cm</span></label><input type="number" inputmode="numeric" id="sH"></div>
+    <div class="fld"><label for="sW">Weight<span>kg</span></label><input type="number" inputmode="decimal" id="sW"></div>
+   </div>
+   <p class="note" id="bmrL" style="padding-top:0"></p>
+   <h2>Daily goals</h2>
+   <div class="card set">
+    <div class="fld"><label for="sG">Active day<span>kcal, until steps arrive</span></label><input type="number" inputmode="numeric" id="sG"></div>
+    <div class="fld"><label for="sO">Rest day<span>kcal, until steps arrive</span></label><input type="number" inputmode="numeric" id="sO"></div>
+    <div class="fld"><label for="sP">Protein<span>g per day</span></label><input type="number" inputmode="numeric" id="sP"></div>
+   </div>
+   <button class="btn" id="suggB" style="margin-top:10px;width:100%">Suggest goals from my profile</button>
+   <h2>Step-based goal</h2>
+   <div class="card set">
+    <div class="fld"><label for="sA">Adjust goal by steps<span>once the day's steps are known</span></label><input type="checkbox" class="sw" id="sA"></div>
+    <div class="fld"><label for="sD">Deficit<span>kcal per day</span></label><input type="number" inputmode="numeric" id="sD"></div>
+   </div>
+   <p class="note" id="formL"></p>
+  </div><div class="r stack">
+   <h2 style="margin-top:4px">AI estimates</h2>
+   <div class="card set">
+    <div class="fld" style="display:grid;gap:8px"><label for="sK">Anthropic API key<span>stored only in this browser</span></label><input type="password" id="sK" placeholder="sk-ant-…" autocomplete="off" spellcheck="false" style="width:100%;text-align:left"></div>
+    <div class="fld"><label for="sM">Model<span>needs vision support</span></label><input type="text" id="sM" style="width:180px;text-align:right" spellcheck="false"></div>
+   </div>
+   <p class="note" style="padding-top:8px">Get a key at console.anthropic.com. Requests go straight from this browser to the Anthropic API, so set a spend limit on the key and don't use this on a shared device.</p>
+   <h2>Look</h2>
+   <div class="card set">
+    <div class="fld"><label for="sSn">Snowfall<span>December to February</span></label><input type="checkbox" class="sw" id="sSn"></div>
+   </div>
+   <h2>Your data</h2>
+   <div class="two"><button class="btn" id="expB">Export JSON</button><label class="btn" for="impIn">Import JSON</label></div>
+   <input type="file" accept="application/json,.json" id="impIn" hidden>
+   <button class="btn" id="rstB" style="margin-top:8px;width:100%;color:var(--hot)">Erase all data</button>
+   <p class="note" id="dataL"></p>
+  </div></div>
+ </section>
+</main>
+
+<nav class="nv" aria-label="Sections">
+ <button data-tab="today" aria-current="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 11.5 12 5l8 6.5V20H4z"/></svg>Today</button>
+ <button data-tab="hist"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M6 20V12M12 20V6M18 20v-9"/></svg>History</button>
+ <button class="fab" id="fab" aria-label="Add food"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
+ <button data-tab="fav"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/></svg>Quick</button>
+ <button data-tab="set"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.5"/></svg>Settings</button>
+</nav>
+
+<input type="file" accept="image/*" capture="environment" id="camIn" hidden>
+<input type="file" accept="image/*" id="galIn" hidden>
+<dialog id="dlg" aria-labelledby="shT"><div class="sh"><div class="hd2"><div class="grab"></div><h3 id="shT"></h3><button class="cl" data-close aria-label="Close"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><div class="bd" id="sb"></div><div class="ft" id="sf"></div></div></dialog>
+<div id="toast" role="status"><span id="tT"></span><button id="tB" hidden>Undo</button></div>
+<script src="app.js"></script>
+</body></html>
